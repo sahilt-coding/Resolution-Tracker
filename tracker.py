@@ -261,9 +261,15 @@ def report(lines, goals, today):
 
     return results
 
+def friendly_report(lines, goals, today):
+    results = report(lines, goals, today)
+
+    for resolution, days, longest, current, unit in results:
+        print(f"{resolution}: {days} days done, longest streak {longest} {unit}, current streak {current} {unit}.")
 
 
 
 if __name__ == "__main__":
     # Try your functions here.
     print(days_done(CHECKINS, "read"))
+    friendly_report(RAW_LOG, GOALS, TODAY)
